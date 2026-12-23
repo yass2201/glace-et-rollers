@@ -51,7 +51,7 @@ function netTick(dt) {
 /* Écran de la partie en ligne */
 let lobby = false;
 function openNet(code) {
-  if (!NET.here) { const u = self.SITE_DU_JEU; return box(`<h2>Chacun son appareil</h2><p>Pour jouer avec tes sœurs, chacun sur son appareil, il faut ouvrir le jeu sur son site internet.</p>${u ? `<p><b>${u}</b></p>` : '<p>Ici, tu peux déjà faire la course à deux sur le même écran.</p>'}`, [["D'accord", closeBox, 1]]); }
+  if (!NET.here) { const u = 'yass2201.github.io/glace-et-rollers'; return box(`<h2>Chacun son appareil</h2><p>Pour jouer avec tes sœurs, chacun sur son appareil, il faut ouvrir le jeu sur son site internet.</p>${u ? `<p><b>${u}</b></p>` : '<p>Ici, tu peux déjà faire la course à deux sur le même écran.</p>'}`, [["D'accord", closeBox, 1]]); }
   if (netOn()) return showLobby(); if (code) { netJoin(code); return showLobby(); }
   box('<h2>Chacun son appareil</h2><p>Une personne crée la partie. Les autres tapent son numéro.</p>', [['Créer une partie', () => { netJoin(String(10000 + Math.random() * 90000 | 0)); showLobby(); }, 1], ["J'ai un numéro", askCode], ['Retour', closeBox]]);
 }
