@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Glace et rollers</title>
+<meta name="claude:search" content="Jeu de course en 3D pour enfants, en français : une grande piste de rollers au bord de la mer et une grande rivière gelée pour les patins à glace. On crée son personnage, on décore ses patins et ses rollers, on boit du thé au stand, on se balade avec un lapin en peluche et un husky, et on fait la course seul contre son record ou à deux en écran partagé. Tablette et téléphone. Jeu de patinage, roller, skating racing game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#12384a;--ice:#d3f1f8;--coral:#ff6b57;--deep:#d8402f;--sun:#ffcb3d;--sund:#d99a0b;--paper:#fffdf8;--teal:#1597b8;--teald:#0c6d87;--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:#8fd3ea;color:var(--ink);font:500 17px/1.35 Fredoka,"Trebuchet MS",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+[hidden]{display:none!important}
+button{font:600 18px/1.1 Fredoka,"Trebuchet MS",sans-serif;color:var(--ink);border:0;border-radius:18px;min-height:48px;padding:10px 16px;background:var(--paper);cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.go{background:var(--sun);box-shadow:0 5px 0 var(--sund);font-size:21px;min-height:58px}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sund)}
+.go:disabled{opacity:.5}
+h1{margin:0;font-size:clamp(40px,10vmin,84px);line-height:.92;font-weight:700;color:#fff;-webkit-text-stroke:10px var(--ink);paint-order:stroke fill}
+h2{margin:0;font-size:26px;line-height:1.1}h3{margin:0 0 6px;font-size:16px;font-weight:600}p{margin:0}
+#boot{position:fixed;inset:0;display:grid;place-items:center;background:#8fd3ea;padding:24px;text-align:center;z-index:9}
+#load{font-size:22px;font-weight:600;max-width:420px}
+#title{position:fixed;inset:0;pointer-events:none;padding:calc(14px + var(--t)) calc(18px + var(--r)) calc(18px + var(--b)) calc(18px + var(--l));display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+#menu{pointer-events:auto;display:grid;gap:12px;width:min(430px,100%)}
+#menu>button{display:flex;align-items:center;gap:12px;text-align:left}
+#menu .race{color:#fff;min-height:74px;font-size:23px;padding:10px 18px}
+#menu .race small{display:block;font-size:15px;font-weight:500;margin-top:3px}
+#mR{background:var(--deep);box-shadow:0 6px 0 #97271a}#mG{background:#1a7fa0;box-shadow:0 6px 0 #0c5570}
+#menu .race:active{transform:translateY(5px);box-shadow:none}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo button{display:flex;gap:8px;align-items:center;justify-content:center;min-height:56px}
+.seg{display:flex;background:var(--ink);border-radius:18px;padding:4px;gap:4px}.seg button{flex:1;background:none;color:#fff;border-radius:14px;min-height:46px;font-size:17px;padding:8px}.seg [aria-pressed=true]{background:var(--sun);color:var(--ink)}
+#tools{position:fixed;right:calc(12px + var(--r));top:calc(12px + var(--t));display:flex;gap:8px;z-index:3}
+#tools button{width:48px;padding:0;display:grid;place-items:center}#tools .off svg{opacity:.28}
+.ph{position:fixed;pointer-events:none;overflow:hidden}
+.ph>*{position:absolute}
+.act{pointer-events:auto;touch-action:none;width:104px;height:104px;border-radius:50%;color:#fff;font-size:20px;padding:0}
+.jp{right:calc(20px + var(--r));bottom:calc(24px + var(--b));background:var(--coral);box-shadow:0 6px 0 var(--deep)}
+.tb{right:calc(134px + var(--r));bottom:calc(20px + var(--b));width:92px;height:92px;background:var(--teal);box-shadow:0 6px 0 var(--teald);display:grid;place-content:center;gap:4px;justify-items:center;font-size:18px}
+.tb.no{background:#6d8d99;box-shadow:0 6px 0 #4c6a76}
+.tb i{display:flex;gap:4px}.tb b{width:14px;height:16px;border-radius:2px 2px 5px 5px;background:#12384a66}.tb b.on{background:var(--sun)}
+.act:active{transform:translateY(5px);box-shadow:none}
+.use{left:50%;bottom:calc(26px + var(--b));transform:translateX(-50%);pointer-events:auto;white-space:nowrap}
+.inf{left:calc(12px + var(--l));top:calc(12px + var(--t));background:var(--ink);color:#fff;border-radius:18px;padding:8px 16px;font-weight:600;font-size:19px;line-height:1.2;font-variant-numeric:tabular-nums}
+.inf b{font-size:27px;display:block;color:var(--sun)}
+.msg{left:50%;top:30%;transform:translate(-50%,-50%);font-size:clamp(28px,7vmin,54px);font-weight:700;color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;text-align:center;opacity:0;width:96%;line-height:1.05}
+.msg.big{font-size:clamp(80px,24vmin,190px);-webkit-text-stroke-width:16px}
+.msg.on{animation:pop 1.2s}
+@keyframes pop{0%{opacity:0;scale:.5}15%{opacity:1;scale:1.12}25%,75%{opacity:1;scale:1}100%{opacity:0;scale:1}}
+#cut{position:fixed;background:var(--paper);z-index:1}
+#map{position:fixed;width:104px;height:104px;left:calc(12px + var(--l));top:calc(122px + var(--t));pointer-events:none;z-index:2}
+.two #map{left:50%;top:50%;margin:-52px;background:#12384acc;border-radius:22px}
+.joy{position:fixed;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:#12384a40;border:4px solid #fffc;pointer-events:none;z-index:2}
+.joy i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#fff}
+.panel{position:fixed;background:var(--paper);display:flex;flex-direction:column;overflow:hidden;z-index:4}
+.panel>div{flex:1;overflow-y:auto;padding:16px 18px 10px;touch-action:pan-y;display:grid;gap:14px;align-content:start}
+.panel footer{padding:10px 18px calc(18px + var(--b));display:flex;gap:10px}.panel footer button{flex:1}
+@media(orientation:portrait){.panel{left:0;right:0;bottom:0;height:54%;border-radius:26px 26px 0 0}#tea{height:auto}#title{align-items:center}#title h1{align-self:flex-start}.two #map{left:auto;right:calc(12px + var(--r));top:calc(50% + 12px);margin:0}#menu{width:min(560px,100%)}}
+@media(orientation:landscape){.panel{border-radius:26px 0 0 26px;right:0;top:0;bottom:0;width:min(50%,500px)}.panel footer{padding-right:calc(18px + var(--r))}}
+.tabs{display:flex;gap:6px;padding:12px 14px 0;overflow-x:auto;flex:none}.tabs button{flex:1 0 auto;min-height:46px;padding:8px 12px;font-size:17px;background:var(--ice)}.tabs [aria-pressed=true]{background:var(--ink);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row button{background:var(--ice);padding:8px 14px;font-size:16px;min-height:46px}
+.row button[aria-pressed=true]{background:var(--ink);color:#fff}
+.row .sw{width:46px;padding:0;border-radius:50%;border:4px solid var(--paper);box-shadow:0 0 0 2px #12384a55}
+.row .sw[aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}
+input{font:600 20px Fredoka,sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px 14px;width:100%;height:52px;user-select:text;-webkit-user-select:text}
+#hold{touch-action:none;background:#c42d27;color:#fff;box-shadow:0 6px 0 #861a16;min-height:78px;font-size:23px;position:relative;overflow:hidden}
+#hold:active{transform:translateY(4px);box-shadow:0 2px 0 #861a16}
+#box{position:fixed;inset:0;display:grid;place-items:center;padding:16px;z-index:5;overflow:auto}
+#box.dim{background:#12384a73}#box.low{place-items:end center}
+#box section{width:min(520px,100%);background:var(--paper);border-radius:26px;padding:20px;display:grid;gap:14px;box-shadow:0 8px 0 var(--ink)}
+#box ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}#box li{display:flex;justify-content:space-between;gap:12px;background:var(--ice);border-radius:14px;padding:10px 14px;font-weight:600;font-size:19px;font-variant-numeric:tabular-nums}#box li.me{background:var(--sun)}
+.code{font-size:46px;font-weight:700;letter-spacing:.12em;text-align:center;line-height:1}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pad button{background:var(--ice);font-size:26px;min-height:54px}
+@media(orientation:landscape){#box.low{place-items:center end}#box.low section{width:min(46%,480px)}}
+#box .two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-height:480px){.act{width:86px;height:86px}.tb{width:80px;height:80px;right:calc(116px + var(--r))}h1{font-size:40px}h1 br{display:none}#menu{gap:8px;width:min(400px,54%)}#menu .race{min-height:56px;font-size:19px;padding:6px 14px}#menu .race small{font-size:13px}.duo button,.seg button{min-height:44px}.seg{padding:2px}#map{width:84px;height:84px}#box section{padding:14px;gap:10px}.code{font-size:36px}.pad{grid-template-columns:repeat(6,1fr)}#box li{padding:6px 12px}}
+@media(max-width:480px) and (orientation:portrait){.two .act{width:84px;height:84px}.two .tb{width:78px;height:78px;right:calc(112px + var(--r))}#menu .race{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.msg.on{animation-timing-function:steps(1)}}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="boot"><p id="load">Le village se prépare…</p></div>
+<div id="title" hidden><h1>Glace<br> et rollers</h1><div id="menu">
+<button class="race" id="mR"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h6v8l6 2v3H6zM8 20h.01M12 20h.01M16 20h.01"/></svg><span>Course de rollers<small id="bR"></small></span></button>
+<button class="race" id="mG"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h6v8l6 2v3H6zM4 20h14q3 0 3-2M8 16v4M15 16v4"/></svg><span>Course sur glace<small id="bG"></small></span></button>
+<div class="duo"><button id="mL">Mon perso</button><button id="mT">Boire un thé</button><button id="mB">Balade</button><button id="mN">En ligne</button></div>
+<div class="seg" role="group" aria-label="Joueurs sur cet écran"><button id="n1">1 joueur</button><button id="n2">2 sur l'écran</button></div></div></div>
+<i id="cut" hidden></i><canvas id="map" width="208" height="208" hidden></canvas>
+<div class="ph" id="h0" hidden></div><div class="ph" id="h1" hidden></div>
+<div class="joy" id="j0" hidden><i></i></div><div class="joy" id="j1" hidden><i></i></div>
+<div id="tools" hidden><button id="bM" aria-label="Musique"><svg class="i" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button><button id="bS" aria-label="Sons"><svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9q2 3 0 6M20 6q4 6 0 12"/></svg></button><button id="bP" aria-label="Pause"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+<aside class="panel" id="look" hidden><nav class="tabs" id="tabs"></nav><div id="opts"></div><footer><button class="go" id="ok">C'est bon</button></footer></aside>
+<aside class="panel" id="tea" hidden><div><h2>Le stand à thé</h2><p id="tt"></p><div class="row" id="teas"></div><button id="hold">Appuie longtemps pour boire</button></div><footer><button class="go" id="tok">Merci, au revoir</button></footer></aside>
+<div id="box" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="outils.js"></script><script src="persos.js"></script><script src="monde.js"></script><script src="son.js"></script><script src="reseau.js"></script><script src="jeu.js"></script>
+</body></html>
